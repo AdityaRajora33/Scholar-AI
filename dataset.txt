@@ -1,0 +1,78 @@
+================================================================================
+SCHOLAR AI - DATASET & SCIENTIFIC CORPUS SPECIFICATION
+Project: Scholar AI
+Student: Aditya Rajora
+================================================================================
+
+1. OVERVIEW & ACCESS ARCHITECTURE
+--------------------------------------------------------------------------------
+Scholar AI utilizes a dynamic, open-domain scientific literature knowledge
+base alongside high-benchmark curated scientific papers. In accordance with project
+guidelines regarding online & external academic corpora, access endpoints and 
+direct repository links are cataloged below.
+
+Total Corpus Size (Dynamic Access): > 2.4 Million Peer-Reviewed Papers
+Curated In-Memory Benchmark Corpus: Pre-bundled in repository (< 100 MB)
+
+
+2. PRIMARY ONLINE DATA SOURCE (arXiv Open-Access Scientific Repository)
+--------------------------------------------------------------------------------
+- Repository: arXiv e-Print Archive (Cornell University / Open Science Consortium)
+- API Endpoint: https://export.arxiv.org/api/query
+- Access Documentation: https://info.arxiv.org/help/api/index.html
+- Disciplines Covered: Computer Science (cs.AI, cs.CL, cs.CV, cs.LG), Physics, 
+  Mathematics, Quantitative Biology, Quantitative Finance, Statistics.
+- Harvesting Protocol: Automated RESTful HTTP extraction with backoff, metadata 
+  parsing, and layout-preserving PDF streaming via `papers.py`.
+
+
+3. CURATED BENCHMARK DATASET LINKS (Pre-indexed & Verified Papers)
+--------------------------------------------------------------------------------
+The following seminal research papers are directly loaded into the FAISS dense
+vector index for baseline evaluations, comparative matrices, and RAG QA verification:
+
+1. "Attention Is All You Need" (Vaswani et al., 2017)
+   - Abstract & Metadata: https://arxiv.org/abs/1706.03762
+   - Direct Open PDF: https://arxiv.org/pdf/1706.03762
+   - Benchmark Role: Primary test corpus for sequence transduction, multi-head attention,
+     and transformer architectural evaluation.
+
+2. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (Lewis et al., 2020)
+   - Abstract & Metadata: https://arxiv.org/abs/2005.11401
+   - Direct Open PDF: https://arxiv.org/pdf/2005.11401
+   - Benchmark Role: Baseline corpus for parametric vs. non-parametric memory,
+     DPR (Dense Passage Retrieval) comparison, and hallucination reduction verification.
+
+3. "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models" (Wei et al., 2022)
+   - Abstract & Metadata: https://arxiv.org/abs/2201.11903
+   - Direct Open PDF: https://arxiv.org/pdf/2201.11903
+   - Benchmark Role: Cross-paper evaluation for reasoning trajectories and multi-step logic.
+
+4. "Denoising Diffusion Probabilistic Models" (Ho et al., 2020)
+   - Abstract & Metadata: https://arxiv.org/abs/2006.11239
+   - Direct Open PDF: https://arxiv.org/pdf/2006.11239
+   - Benchmark Role: Generative modeling and cross-domain literature synthesis.
+
+
+4. VECTOR EMBEDDING & KNOWLEDGE EMBEDDING SPECIFICATION
+--------------------------------------------------------------------------------
+- Model: sentence-transformers/all-MiniLM-L6-v2
+- HuggingFace Model Hub: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+- Vector Dimensions: 384
+- Similarity Metric: Cosine Similarity / Inner Product on Normalized Space (IndexFlatIP)
+- Text Transformation: Sliding window chunking (220 words / 40-word overlap) with 
+  layout-preserving text extraction via PyPDF.
+
+
+5. INSTRUCTIONS FOR ACCESS & VERIFICATION
+--------------------------------------------------------------------------------
+1. To test with offline bundled corpus: Run `streamlit run app.py` and click 
+   "Transformer" or "RAG Paper" in the sidebar for 1-click evaluation.
+2. To test online search: Use Tab 1 or Tab 2 to live-query arXiv across any 
+   scientific research topic (e.g., "Chain of Thought Reasoning").
+3. External PDF Ingestion: Drag and drop any custom scientific PDF into the 
+   workspace file uploader for automated vectorization and indexing.
+
+Ensure active internet access during execution if testing live arXiv queries or
+first-time initialization of the embedding model cache.
+

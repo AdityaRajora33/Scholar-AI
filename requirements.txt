@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit
+google-genai
+python-dotenv
+arxiv
+pypdf
+requests
+sentence-transformers
+faiss-cpu
+numpy
+pandas
